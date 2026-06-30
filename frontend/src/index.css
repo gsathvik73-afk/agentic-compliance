@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Calm, near-monochrome light theme. One restrained accent. Status is shown as
+   whisper-soft tints, never a colour that "pops". */
+:root {
+  --bg: #f3f1ea;
+  --panel: #fbfaf7;
+  --panel-2: #efece4;
+  --line: #e5e1d7;
+  --ink: #33353c;
+  --muted: #8c887e;
+  --accent: #52726a;       /* the only real colour — calm teal-sage */
+  --on-accent: #f8f7f3;
+
+  /* status: very low-saturation earth tints + faint fills + faint lines */
+  --green: #5f7d6b; --green-dim: #eaefe9; --green-line: #d3ddd3;
+  --amber: #8b7a4f; --amber-dim: #f1ede1; --amber-line: #e0d6c1;
+  --red:   #9c6760; --red-dim:   #f3e9e6; --red-line:   #e6d1cb;
+  --blue:  #5f7791; --blue-dim:  #eaeef3; --blue-line:  #d2dae3;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .display {
+  font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+.mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(45,45,50,0.04), 0 8px 22px -18px rgba(45,45,50,0.22);
+}
+.tagline { letter-spacing: 0.1em; text-transform: uppercase; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+.pill-pass { background: var(--green-dim); color: var(--green); }
+.pill-fail { background: var(--red-dim); color: var(--red); }
+.pill-warn { background: var(--amber-dim); color: var(--amber); }
+.pill-new { background: var(--blue-dim); color: var(--blue); }
+.pill-changed { background: var(--amber-dim); color: var(--amber); }
+.pill-stale { background: var(--red-dim); color: var(--red); }
+.pill-unchanged { background: #eceae3; color: var(--muted); }
+.pill-escalate { background: var(--red-dim); color: var(--red); }
+.pill-accepted { background: var(--green-dim); color: var(--green); }
+
+/* "emphasis" = a faint ring, not a glow — nothing sticks out */
+.glow-green { box-shadow: 0 1px 2px rgba(45,45,50,0.04), 0 0 0 1px var(--green-line); }
+.glow-red { box-shadow: 0 1px 2px rgba(45,45,50,0.04), 0 0 0 1px var(--red-line); }
+
+@keyframes dash { to { stroke-dashoffset: -1000; } }
+.flow-line { stroke-dasharray: 6 8; animation: dash 22s linear infinite; }
+
+@keyframes sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(320%); } }
+.progress-track { position: relative; overflow: hidden; height: 6px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); }
+.progress-sweep { position: absolute; top: 0; left: 0; height: 100%; width: 30%; border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: sweep 1.25s ease-in-out infinite; opacity: 0.8; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #d9d4c9; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }

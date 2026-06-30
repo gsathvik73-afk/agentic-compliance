@@ -1,0 +1,30 @@
+# --- dependencies & build output ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# --- env & secrets ---
+.env
+.env.*
+
+# --- OS / editor / logs ---
+.DS_Store
+*.log
+.vscode/
+.idea/
+*.swp
+
+
+# --- real SEBI corpus: reproduced by tools/fetch_sebi.sh, not committed ---
+corpus/sebi/
+
+# --- kept locally for replication & showing, deliberately out of the repo ---
+# solution statements (v1-v4), implementation spec, deck/slides, doc extracts,
+# and the superseded zero-dependency static demo
+_presentation/
+_legacy/
